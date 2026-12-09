@@ -22,7 +22,7 @@
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <h1 class="text-2xl font-semibold text-black">Site Pages</h1>
-                <p class="text-sm text-muted">Edit the refund policy, terms, privacy policy and other site pages.</p>
+                <p class="text-sm text-muted">Edit the privacy policy, cookies policy, terms, refund policy and other public site pages.</p>
             </div>
             <a href="{{ route('manage.content.pages.create') }}"
                 class="inline-flex items-center gap-2 rounded-[12px] bg-primary px-4 py-2.5 text-sm font-medium text-white transition hover:bg-primary-dark">

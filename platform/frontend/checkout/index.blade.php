@@ -79,6 +79,19 @@
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                     @enderror
 
+                                    {{-- Optional street-level delivery directions for the selected location. --}}
+                                    <div id="street-address-wrapper" class="hidden mt-3">
+                                        <label for="street_address" class="block text-sm font-medium text-gray-700 mb-1">
+                                            Street Address Details <span class="text-gray-400 text-xs font-normal">(optional)</span>
+                                        </label>
+                                        <input type="text" id="street_address" name="street_address" maxlength="255" value="{{ old('street_address') }}"
+                                            placeholder="Building, street, estate, landmark or delivery instructions..."
+                                            class="w-full border border-gray-200 rounded-[8px] px-3 py-2.5 text-sm focus:outline-none focus:border-primary {{ $errors->has('street_address') ? 'border-red-400' : '' }}">
+                                        @error('street_address')
+                                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                        @enderror
+                                    </div>
+
                                     {{-- Shipping cost + estimated delivery feedback --}}
                                     <div id="shipping-info" class="hidden mt-2 flex items-center gap-3 text-sm">
                                         <span class="flex items-center gap-1 text-gray-700">
@@ -204,6 +217,40 @@
                             Back to Cart
                         </a>
 
+                        @if ($site['whatsapp_url'] ?? null)
+                            @php
+                                // Keep the checkout's cart lines and authenticated customer details available to the WhatsApp action.
+                                $whatsappShippingItems = $items->map(function ($item) {
+                                    $variantOptions = $item->variant
+                                        ? $item->variant->variantAttributes->map(function ($variantAttribute) {
+                                            return [
+                                                'label' => optional($variantAttribute->attribute)->name ?: 'Option',
+                                                'value' => optional($variantAttribute->attributeValue)->value,
+                                            ];
+                                        })->filter(fn ($option) => filled($option['value']))->values()->all()
+                                        : [];
+                                    return [
+                                        'name' => $item->product->name,
+                                        'quantity' => (int) $item->quantity,
+                                        'options' => $variantOptions,
+                                        'variant_code' => $item->variant?->variant_code,
+                                        'sheet_length_m' => $item->sheet_length_m,
+                                        'unit_price' => (float) $item->price_at_time,
+                                        'line_total' => (float) $item->price_at_time * (int) $item->quantity,
+                                    ];
+                                })->values();
+                                $whatsappShippingCustomer = auth()->check() ? array_filter([
+                                    'Name' => auth()->user()->name,
+                                    'Phone' => auth()->user()->phone,
+                                    'Email' => auth()->user()->email,
+                                ]) : [];
+                            @endphp
+                            <a href="{{ $site['whatsapp_url'] }}" onclick="return openWhatsappShippingOrder(event)" target="_blank" rel="noopener noreferrer"
+                                class="block w-full text-center px-6 py-3 border border-green-600 text-green-700 font-bold rounded-[12px] hover:bg-green-50 transition">
+                                <i class="fab fa-whatsapp mr-2" aria-hidden="true"></i>Order via WhatsApp
+                            </a>
+                        @endif
+
                     </div>
 
                 </div>
@@ -214,6 +261,49 @@
 
     {{-- Shipping + services total calculation script --}}
 <script>
+    const whatsappShippingBaseUrl = @js($site['whatsapp_url'] ?? null);
+    const whatsappShippingItems = @js($whatsappShippingItems ?? []);
+    const whatsappShippingCustomer = @js($whatsappShippingCustomer ?? []);
+    const whatsappCurrencyRate = {{ $currencyRate }};
+    const whatsappCurrencySymbol = @js($currencySymbol);
+    const whatsappCurrencyCode = @js($activeCurrency);
+
+    // Open the shared WhatsApp order summary using the current shipping selections.
+    function openWhatsappShippingOrder(event) {
+        event.preventDefault();
+        if (!whatsappShippingBaseUrl) return false;
+
+        const countySelect = document.getElementById('county_id');
+        const locationSelect = document.getElementById('location_id');
+        const countyName = countySelect && countySelect.value
+            ? countySelect.options[countySelect.selectedIndex].text.trim()
+            : '';
+        const locationName = locationSelect && locationSelect.value
+            ? locationSelect.options[locationSelect.selectedIndex].text.trim()
+            : '';
+        const shippingSummary = document.getElementById('summary-shipping')?.textContent.trim() || '';
+        const totalSummary = document.getElementById('summary-total')?.textContent.trim() || '';
+        const deliveryText = document.getElementById('delivery-time-display')?.textContent.trim().replace(/^Est\. delivery:\s*/i, '') || '';
+        const streetAddress = document.getElementById('street_address')?.value.trim() || '';
+        const notes = document.getElementById('notes')?.value.trim() || '';
+
+        return window.openTrinityWhatsappOrder(event, whatsappShippingBaseUrl, {
+            currency: {rate: whatsappCurrencyRate, symbol: whatsappCurrencySymbol, code: whatsappCurrencyCode},
+            items: whatsappShippingItems,
+            subtotal: {{ (float) $subtotal }},
+            shipping_label: locationName ? (shippingSummary || 'To be confirmed') : 'To be confirmed after delivery location is selected',
+            total_label: locationName ? (totalSummary || 'To be confirmed') : 'To be confirmed after shipping',
+            shipping: {
+                county: countyName,
+                location: locationName,
+                street_address: streetAddress,
+                delivery_estimate: deliveryText
+            },
+            notes,
+            customer: whatsappShippingCustomer
+        });
+    }
+
     const shippingSettings = @json($shippingSettings);
     const cartDimensions   = @json($cartDimensions);
     const subtotalBase     = {{ (float) $subtotal }};
@@ -277,6 +367,7 @@
 
     const countySelect        = document.getElementById('county_id');
     const locationWrapper     = document.getElementById('location-wrapper');
+    const streetAddressWrapper = document.getElementById('street-address-wrapper');
     const noLocationsNotice   = document.getElementById('no-locations-notice');
     const locationSelect      = document.getElementById('location_id');
     const locationLoading     = document.getElementById('location-loading');
@@ -290,10 +381,12 @@
         const countyId = this.value;
         if (!countyId) {
             locationWrapper.classList.add('hidden');
+            streetAddressWrapper.classList.add('hidden');
             noLocationsNotice.classList.add('hidden');
             return;
         }
         locationWrapper.classList.remove('hidden');
+        streetAddressWrapper.classList.add('hidden');
         noLocationsNotice.classList.add('hidden');
         shippingInfo.classList.add('hidden');
         locationLoading.classList.remove('hidden');
@@ -305,6 +398,7 @@
                 locationLoading.classList.add('hidden');
                 if (locations.length === 0) {
                     locationWrapper.classList.add('hidden');
+                    streetAddressWrapper.classList.add('hidden');
                     noLocationsNotice.classList.remove('hidden');
                     locationSelect.innerHTML = '<option value=""></option>';
                     summaryShipping.textContent = 'Unavailable';
@@ -344,11 +438,13 @@
     locationSelect.addEventListener('change', function () {
         const selected = this.options[this.selectedIndex];
         if (!selected.value) {
+            streetAddressWrapper.classList.add('hidden');
             shippingInfo.classList.add('hidden');
             summaryShipping.textContent = 'Select location';
             summaryTotal.textContent    = fmt(subtotalBase + servicesTotal) + '+';
             return;
         }
+        streetAddressWrapper.classList.remove('hidden');
         const distanceKm = parseFloat(selected.dataset.distance) || 0;
         const days        = parseFloat(selected.dataset.days)     || 0;
         const shipping    = calcShipping(distanceKm, selected.dataset.price);

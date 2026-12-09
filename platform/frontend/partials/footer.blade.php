@@ -138,10 +138,12 @@
                 Designed by <a href="https://suweka.com/" target="_blank" rel="noopener"
                     class="font-bold hover:text-white transition">Suweka</a>
             </p>
-            <div class="flex items-center gap-5">
-                <a href="{{ route('frontend.privacy-policy.public') }}" class="hover:text-white transition">Privacy</a>
-                <a href="{{ route('frontend.terms') }}" class="hover:text-white transition">Terms</a>
-                <a href="{{ route('frontend.refund-policy') }}" class="hover:text-white transition">Refunds</a>
+            <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 gap-y-2">
+                <a href="{{ route('frontend.privacy-policy.public') }}" class="hover:text-white transition">Privacy Policy</a>
+                <a href="{{ route('frontend.cookie-policy') }}" class="hover:text-white transition">Cookies Policy</a>
+                <a href="{{ route('frontend.terms') }}" class="hover:text-white transition">Terms &amp; Conditions</a>
+                <a href="{{ route('frontend.refund-policy') }}" class="hover:text-white transition">Refund Policy</a>
+                <a href="{{ route('frontend.faq') }}" class="hover:text-white transition">FAQs</a>
             </div>
         </div>
     </div>

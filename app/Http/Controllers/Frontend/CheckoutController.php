@@ -185,7 +185,8 @@ class CheckoutController extends Controller
         $request->validate([
             'county_id'   => 'required|integer|exists:su_counties,id',
             'location_id' => 'required|integer|exists:su_location_pricing,id',
-            'notes'       => 'nullable|string|max:500',
+            'notes'         => 'nullable|string|max:500',
+            'street_address' => 'nullable|string|max:255',
         ]);
 
         $cart = Cart::where('user_id', auth()->id())
@@ -211,6 +212,7 @@ class CheckoutController extends Controller
             'county_id'    => (int) $request->county_id,
             'location_id'  => (int) $request->location_id,
             'notes'        => $request->notes,
+            'street_address' => $request->street_address,
             'subtotal'     => $subtotal,
             'shipping'     => $shippingCost,
             'total'        => $subtotal + $shippingCost,
@@ -305,7 +307,7 @@ class CheckoutController extends Controller
                     'status' => 'pending', 'payment_status' => 'pending', 'shipping_status' => 'pending',
                     'total' => $subtotal + $shipping, 'shipping_cost' => $shipping, 'discount' => 0,
                     'shipping_county_id' => $checkout['county_id'], 'shipping_town_id' => $location->town_id,
-                    'notes' => $checkout['notes'] ?? null, 'currency' => 'KES', 'stock_deducted' => 0,
+                    'notes' => $this->formatCheckoutOrderNotes($checkout), 'currency' => 'KES', 'stock_deducted' => 0,
                     'customer_confirmed' => false, 'admin_confirmed' => false, 'phone' => auth()->user()->phone,
                 ]);
                 foreach ($items as $cartItem) {
@@ -349,6 +351,19 @@ class CheckoutController extends Controller
             ]);
         }
         return redirect()->route('frontend.checkout.payment', ['order' => $order->order_code])->with('success', 'Order placed. Your payment is awaiting manual verification.');
+    }
+
+    // Combine optional street-level directions with existing order notes without changing the orders schema.
+    private function formatCheckoutOrderNotes(array $checkout): ?string
+    {
+        $notes = [];
+        $streetAddress = trim((string) ($checkout['street_address'] ?? ''));
+        $orderNotes = trim((string) ($checkout['notes'] ?? ''));
+
+        if ($streetAddress !== '') $notes[] = 'Street address: ' . $streetAddress;
+        if ($orderNotes !== '') $notes[] = $streetAddress !== '' ? 'Order notes: ' . $orderNotes : $orderNotes;
+
+        return $notes ? implode("\n", $notes) : null;
     }
 
     public function resubmitPayment(Request $request, string $code)

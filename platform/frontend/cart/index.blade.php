@@ -178,6 +178,52 @@
                                 Proceed to Checkout
                             </a>
 
+                            @if ($site['whatsapp_url'] ?? null)
+                                @php
+                                    // Prepare cart item details for the shared WhatsApp order formatter.
+                                    $whatsappCartPayload = [
+                                        'currency' => ['rate' => $currencyRate, 'symbol' => $currencySymbol, 'code' => $activeCurrency],
+                                        'items' => $items->map(function ($item) {
+                                            $options = $item->variant
+                                                ? $item->variant->variantAttributes->map(function ($variantAttribute) {
+                                                    return [
+                                                        'label' => optional($variantAttribute->attribute)->name ?: 'Option',
+                                                        'value' => optional($variantAttribute->attributeValue)->value,
+                                                    ];
+                                                })->filter(fn ($option) => filled($option['value']))->values()->all()
+                                                : [];
+
+                                            return [
+                                                'name' => $item->product->name,
+                                                'quantity' => (int) $item->quantity,
+                                                'options' => $options,
+                                                'variant_code' => $item->variant?->variant_code,
+                                                'sheet_length_m' => $item->sheet_length_m ?? null,
+                                                'unit_price' => (float) $item->price_at_time,
+                                                'line_total' => (float) $item->price_at_time * (int) $item->quantity,
+                                            ];
+                                        })->values()->all(),
+                                        'subtotal' => (float) $subtotal,
+                                        'shipping_label' => 'To be confirmed at checkout',
+                                        'total_label' => 'To be confirmed after shipping',
+                                        'shipping' => ['location' => 'To be selected at checkout'],
+                                        'customer' => auth()->check() ? array_filter([
+                                            'Name' => auth()->user()->name,
+                                            'Phone' => auth()->user()->phone,
+                                            'Email' => auth()->user()->email,
+                                        ]) : [],
+                                    ];
+                                @endphp
+                                <script>
+                                    window.trinityCartWhatsappPayload = @js($whatsappCartPayload);
+                                    window.trinityCartWhatsappBaseUrl = @js($site['whatsapp_url']);
+                                </script>
+                                <a href="{{ $site['whatsapp_url'] }}" onclick="return window.openTrinityWhatsappOrder(event, window.trinityCartWhatsappBaseUrl, window.trinityCartWhatsappPayload)" target="_blank" rel="noopener noreferrer"
+                                    class="block w-full text-center px-6 py-3 border border-green-600 text-green-700 font-bold rounded-[12px] hover:bg-green-50 transition">
+                                    <i class="fab fa-whatsapp mr-2" aria-hidden="true"></i>Order via WhatsApp
+                                </a>
+                            @endif
+
                         </div>
                     </div>
 

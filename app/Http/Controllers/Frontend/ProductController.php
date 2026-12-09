@@ -146,7 +146,7 @@ class ProductController extends Controller
         $product = Product::with([
             'category', 'brand', 'label',
             'categories', 'labels',
-            'variants.variantAttributes.attributeValue', 'reviews.user',
+            'variants.variantAttributes.attributeValue', 'variants.variantAttributes.attribute', 'reviews.user',
             'media', 'flashSale',
         ])->where('slug', $slug)
           ->where('is_active', true)
@@ -196,6 +196,7 @@ class ProductController extends Controller
             'image'          => $variant->image ? asset($variant->image) : null,
             'attrs'          => $variant->variantAttributes->map(fn ($va) => [
                 'attribute_id' => $va->attribute_id,
+                'name'         => optional($va->attribute)->name ?? '',
                 'value'        => optional($va->attributeValue)->value ?? '',
             ])->values(),
         ])->values();

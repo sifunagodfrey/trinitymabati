@@ -142,6 +142,51 @@
             currencyRate: {{ $currencyRate }},
             currencySymbol: '{{ $currencySymbol }}',
             currencyCode: '{{ $activeCurrency }}',
+            whatsappBaseUrl: @js($site['whatsapp_url'] ?? null),
+            whatsappCustomerDetails: @js(auth()->check() ? array_filter([
+                'Name' => auth()->user()->name,
+                'Phone' => auth()->user()->phone,
+                'Email' => auth()->user()->email,
+            ]) : []),
+            // Build the standard WhatsApp order summary from the live product selections.
+            buildWhatsappOrderUrl() {
+                if (!this.whatsappBaseUrl) return '#';
+
+                const selectedOptions = this.activeVariant && this.activeVariant.attrs
+                    ? this.activeVariant.attrs
+                    : Object.entries(this.selectedAttrs).map(([attribute_id, value]) => ({attribute_id, value}));
+                const options = selectedOptions.map(option => {
+                    const slug = this.attributeSlugs[String(option.attribute_id)] || '';
+                    const label = option.name || slug.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' ') || 'Option';
+                    return {label, value: option.value};
+                });
+
+                const unitPrice = this.displayPrice;
+                const lineTotal = unitPrice === null ? null : unitPrice * this.qty;
+                const bulkTier = this.selectedBulkTier
+                    ? this.selectedBulkTier.min_quantity + (this.selectedBulkTier.max_quantity ? '–' + this.selectedBulkTier.max_quantity : '+') + ' units'
+                    : null;
+
+                return window.buildTrinityWhatsappOrderUrl(this.whatsappBaseUrl, {
+                    currency: {rate: this.currencyRate, symbol: this.currencySymbol, code: this.currencyCode},
+                    items: [{
+                        name: @js($product->name),
+                        quantity: this.qty,
+                        options,
+                        variant_code: this.activeVariant ? this.activeVariant.variant_code : null,
+                        sheet_length_m: {{ $product->allow_custom_length ? 'this.sheetLength' : 'null' }},
+                        pricing_tier: bulkTier,
+                        unit_price: unitPrice,
+                        line_total: lineTotal
+                    }],
+                    subtotal: lineTotal,
+                    shipping_label: 'To be confirmed after delivery location is provided',
+                    total_label: 'To be confirmed after shipping',
+                    shipping: {location: 'To be confirmed after delivery location is provided'},
+                    product_url: window.location.href,
+                    customer: this.whatsappCustomerDetails
+                });
+            },
             fmtPrice(val) {
                 const converted = parseFloat(val) * this.currencyRate;
                 const decimals = this.currencyCode === 'KES' ? 0 : 2;
@@ -493,6 +538,13 @@
                         Get a Quote
                     </button>
                 </div>
+                @if ($site['whatsapp_url'] ?? null)
+                    <a href="{{ $site['whatsapp_url'] }}" :href="buildWhatsappOrderUrl()" target="_blank" rel="noopener noreferrer"
+                        class="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-green-600 px-4 py-3 text-sm font-bold text-green-700 transition hover:bg-green-50">
+                        <i class="fab fa-whatsapp text-lg" aria-hidden="true"></i>
+                        Order via WhatsApp
+                    </a>
+                @endif
             </div>
         </div>
 

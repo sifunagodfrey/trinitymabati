@@ -20,6 +20,9 @@
     {{-- Vite Assets --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
+    {{-- Shared WhatsApp order formatter used by product, cart and checkout actions. --}}
+    @include('frontend.partials.whatsapp-order-message')
+
     {{-- Font Awesome CDN - Load AFTER Vite --}}
     <link
         rel="stylesheet"
