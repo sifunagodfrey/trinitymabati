@@ -35,7 +35,8 @@ class ContactEmailService
             $message->name,
             'We received your message - Trinity Mabati Factory',
             'emails.system.contact_form_submission',
-            ['message' => $message]
+            ['message' => $message],
+            'contact'
         );
     }
 
@@ -60,7 +61,8 @@ class ContactEmailService
                         trim($admin->first_name . ' ' . $admin->last_name),
                         'New Contact Message - ' . $message->name,
                         'emails.system.contact_message_admin',
-                        ['message' => $message]
+                        ['message' => $message],
+                        'contact'
                     );
                 } catch (\Throwable $e) {
                     Log::warning('ContactEmailService: staff alert failed', [
@@ -93,7 +95,8 @@ class ContactEmailService
             $message->name,
             'Re: Your message to Trinity Mabati Factory',
             'emails.system.contact_reply',
-            ['message' => $message, 'replyText' => $replyText]
+            ['message' => $message, 'replyText' => $replyText],
+            'contact'
         );
 
         // ---------------

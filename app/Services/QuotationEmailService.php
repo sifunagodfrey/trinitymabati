@@ -89,7 +89,8 @@ class QuotationEmailService
                     'headline'     => 'We have received your quotation request',
                     'intro'        => 'Thank you for your request. Our team will review it and send you a confirmed quotation shortly. Prices below are estimates and are subject to confirmation.',
                     'showItems'    => true,
-                ]
+                ],
+                'quotation'
             );
         } catch (\Throwable $e) {
             Log::warning('QuotationEmailService: request received email failed', [
@@ -138,7 +139,8 @@ class QuotationEmailService
                             'quotation'    => $quotation,
                             'customerName' => $this->customerName($quotation),
                             'customerEmail' => $this->customerEmail($quotation),
-                        ]
+                        ],
+                        'quotation'
                     );
                 } catch (\Throwable $e) {
                     Log::warning('QuotationEmailService: staff alert failed', [
@@ -180,7 +182,8 @@ class QuotationEmailService
                 'headline'     => 'Your quotation is ready',
                 'intro'        => 'Thank you for your interest. Please find your quotation below. Reply to this email or contact us to accept it or to ask for any changes.',
                 'showItems'    => true,
-            ]
+            ],
+            'quotation'
         );
 
         return true;
@@ -214,7 +217,8 @@ class QuotationEmailService
                 'headline'     => $copy['headline'],
                 'intro'        => $copy['intro'],
                 'showItems'    => $copy['show_items'],
-            ]
+            ],
+            'quotation'
         );
 
         return true;
@@ -247,7 +251,8 @@ class QuotationEmailService
                 'headline'     => 'Your quotation is now an order',
                 'intro'        => 'Your quotation has been converted to order ' . $orderCode . '. Our team will be in touch to confirm payment and delivery details.',
                 'showItems'    => true,
-            ]
+            ],
+            'quotation'
         );
 
         return true;

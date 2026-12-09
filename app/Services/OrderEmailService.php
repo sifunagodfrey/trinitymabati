@@ -61,7 +61,8 @@ class OrderEmailService
             array_merge(
                 ['order' => $order],
                 $this->resolveShippingNames($order)
-            )
+            ),
+            'order'
         );
     }
 
@@ -88,7 +89,8 @@ class OrderEmailService
             trim($user->first_name . ' ' . $user->last_name),
             'Order Confirmed (Pay on Delivery) - ' . $order->order_code,
             'emails.client.order_cod_confirmed',
-            array_merge(['order' => $order], $this->resolveShippingNames($order))
+            array_merge(['order' => $order], $this->resolveShippingNames($order)),
+            'order'
         );
     }
     // ---------------
@@ -117,7 +119,8 @@ class OrderEmailService
                         array_merge(
                             ['order' => $order],
                             $this->resolveShippingNames($order)
-                        )
+                        ),
+                        'order'
                     );
                 } catch (\Throwable $e) {
                     Log::warning('OrderEmailService: staff order alert failed', [
@@ -160,7 +163,8 @@ class OrderEmailService
             array_merge(
                 ['order' => $order],
                 $this->resolveShippingNames($order)
-            )
+            ),
+            'payment'
         );
     }
 
@@ -197,7 +201,8 @@ class OrderEmailService
                     'reason' => $reason ?: 'The payment( could not be completed.',
                 ],
                 $this->resolveShippingNames($order)
-            )
+            ),
+            'payment'
         );
     }
 
@@ -245,6 +250,10 @@ class OrderEmailService
         $customer = $order->user;
         if ($customer) {
             try {
+                // Use the most specific sender identity for the changed status.
+                $emailCategory = isset($changes['Shipping Status']) ? 'shipping'
+                    : (isset($changes['Payment Status']) ? 'payment' : 'order');
+
                 $this->send(
                     $settings,
                     $customer->email,
@@ -254,7 +263,8 @@ class OrderEmailService
                     array_merge(
                         ['order' => $order, 'changes' => $changes, 'updatedBy' => $updatedBy],
                         $this->resolveShippingNames($order)
-                    )
+                    ),
+                    $emailCategory
                 );
             } catch (\Throwable $e) {
                 Log::warning('Failed to send order update email to customer', [

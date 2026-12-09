@@ -46,9 +46,25 @@ trait SendsPlatformEmail
         string $toName,
         string $subject,
         string $view,
-        array  $data
+        array  $data,
+        string $category = 'general'
     ): void {
         $html = view($view, $data)->render();
+
+        // Load category-specific sender identity; fall back to the global SMTP sender.
+        $sender = DB::table('su_settings')
+            ->whereIn('setting_key', [
+                'email_sender_' . $category . '_from_name',
+                'email_sender_' . $category . '_from_address',
+                'email_sender_' . $category . '_reply_to',
+            ])
+            ->pluck('setting_value', 'setting_key');
+
+        $fromAddress = trim((string) ($sender['email_sender_' . $category . '_from_address'] ?? ''))
+            ?: ($settings->mail_from_address ?: $settings->mail_username);
+        $fromName = trim((string) ($sender['email_sender_' . $category . '_from_name'] ?? ''))
+            ?: ($settings->mail_from_name ?: null);
+        $replyTo = trim((string) ($sender['email_sender_' . $category . '_reply_to'] ?? ''));
 
         config([
             'mail.mailers.platform' => [
@@ -63,13 +79,14 @@ trait SendsPlatformEmail
         ]);
 
         try {
-            Mail::mailer('platform')->html($html, function ($message) use ($toEmail, $toName, $subject, $settings) {
+            Mail::mailer('platform')->html($html, function ($message) use ($toEmail, $toName, $subject, $fromAddress, $fromName, $replyTo) {
                 $message->to($toEmail, $toName)
                     ->subject($subject)
-                    ->from(
-                        $settings->mail_from_address ?: $settings->mail_username,
-                        $settings->mail_from_name ?: null
-                    );
+                    ->from($fromAddress, $fromName);
+
+                if ($replyTo !== '') {
+                    $message->replyTo($replyTo);
+                }
             });
         } catch (\Throwable $e) {
             Log::warning('Platform email send failed', [

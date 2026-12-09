@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Manage\Settings;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Manage\Settings\UpdateEmailSettingsRequest;
 use App\Models\Manage\System\EmailSetting;
+use Illuminate\Support\Facades\DB;
 
 class EmailController extends Controller
 {
@@ -15,7 +16,21 @@ class EmailController extends Controller
     {
         $emailSettings = EmailSetting::first();
 
-        return view('manage.settings.email.index', compact('emailSettings'));
+        // Load sender identities for the supported public and admin workflows.
+        $senderCategories = [
+            'contact' => 'Contact',
+            'order' => 'Orders',
+            'payment' => 'Payments',
+            'shipping' => 'Shipping',
+            'quotation' => 'Quotations',
+        ];
+
+        $senderSettings = DB::table('su_settings')
+            ->where('setting_key', 'like', 'email_sender_%')
+            ->pluck('setting_value', 'setting_key')
+            ->toArray();
+
+        return view('manage.settings.email.index', compact('emailSettings', 'senderCategories', 'senderSettings'));
     }
 
     // ---------------
@@ -23,6 +38,14 @@ class EmailController extends Controller
     // ---------------
     public function update(UpdateEmailSettingsRequest $request)
     {
+        // Validate and save each workflow's sender identity separately from SMTP credentials.
+        $request->validate([
+            'sender' => 'nullable|array',
+            'sender.*.from_name' => 'nullable|string|max:255',
+            'sender.*.from_address' => 'nullable|email|max:255',
+            'sender.*.reply_to' => 'nullable|email|max:255',
+        ]);
+
         $data = [
             'mail_driver'       => $request->mail_driver,
             'mail_host'         => $request->smtp_host,
@@ -45,6 +68,17 @@ class EmailController extends Controller
             $existing->update($data);
         } else {
             EmailSetting::create($data);
+        }
+
+        foreach (['contact', 'order', 'payment', 'shipping', 'quotation'] as $category) {
+            $values = $request->input('sender.' . $category, []);
+
+            foreach (['from_name', 'from_address', 'reply_to'] as $field) {
+                DB::table('su_settings')->updateOrInsert(
+                    ['setting_key' => 'email_sender_' . $category . '_' . $field],
+                    ['setting_value' => trim((string) ($values[$field] ?? ''))]
+                );
+            }
         }
 
         return redirect()->route('manage.settings.email.index')

@@ -134,6 +134,39 @@
 
             </div>
 
+            {{-- Workflow-specific sender identities --}}
+            <div class="mt-8 border-t border-border pt-6">
+                <div class="mb-4">
+                    <h2 class="text-lg font-semibold text-black">Workflow Sender Addresses</h2>
+                    <p class="text-sm text-muted">Set the From name, From email and Reply-To email used by each supported workflow. Blank fields fall back to the global sender above.</p>
+                </div>
+
+                <div class="space-y-5">
+                    @foreach ($senderCategories as $category => $label)
+                        <div class="rounded-[8px] border border-border p-4">
+                            <h3 class="mb-3 text-sm font-semibold text-black">{{ $label }}</h3>
+                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                                <div>
+                                    <label for="sender_{{ $category }}_from_name" class="mb-1 block text-sm font-medium text-black">From Name</label>
+                                    <input type="text" id="sender_{{ $category }}_from_name" name="sender[{{ $category }}][from_name]" value="{{ old('sender.' . $category . '.from_name', $senderSettings['email_sender_' . $category . '_from_name'] ?? '') }}" class="w-full rounded-[8px] border border-border bg-white px-4 py-2 text-sm text-black">
+                                    @error('sender.' . $category . '.from_name') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                                </div>
+                                <div>
+                                    <label for="sender_{{ $category }}_from_address" class="mb-1 block text-sm font-medium text-black">From Email</label>
+                                    <input type="email" id="sender_{{ $category }}_from_address" name="sender[{{ $category }}][from_address]" value="{{ old('sender.' . $category . '.from_address', $senderSettings['email_sender_' . $category . '_from_address'] ?? '') }}" class="w-full rounded-[8px] border border-border bg-white px-4 py-2 text-sm text-black">
+                                    @error('sender.' . $category . '.from_address') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                                </div>
+                                <div>
+                                    <label for="sender_{{ $category }}_reply_to" class="mb-1 block text-sm font-medium text-black">Reply-To Email</label>
+                                    <input type="email" id="sender_{{ $category }}_reply_to" name="sender[{{ $category }}][reply_to]" value="{{ old('sender.' . $category . '.reply_to', $senderSettings['email_sender_' . $category . '_reply_to'] ?? '') }}" class="w-full rounded-[8px] border border-border bg-white px-4 py-2 text-sm text-black">
+                                    @error('sender.' . $category . '.reply_to') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
             <div class="flex justify-end gap-3 mt-6">
                 <a href="{{ route('manage.settings.email.index') }}"
                    class="rounded-[8px] border border-border px-5 py-2 text-sm font-medium text-black hover:bg-slate-50">
