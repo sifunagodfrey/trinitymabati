@@ -14,6 +14,13 @@
     @include('partials.branding')
     <link rel="icon" href="{{ $branding['site_icon'] }}">
     <link rel="apple-touch-icon" href="{{ $branding['apple_touch_icon'] }}">
+    <!-- Font Awesome CDN Fallback -->
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+>
 </head>
 
 <body class="font-sans text-gray-900 antialiased">

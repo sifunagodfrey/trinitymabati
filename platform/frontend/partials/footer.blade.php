@@ -133,7 +133,11 @@
     <div class="border-t" style="border-color: rgba(255,255,255,0.08);">
         <div
             class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
-            <p>&copy; {{ date('Y') }} {{ config('app.name') }}. All rights reserved.</p>
+            <p>
+                &copy; {{ date('Y') }} {{ config('app.name') }}. All rights reserved.
+                Designed by <a href="https://suweka.com/" target="_blank" rel="noopener"
+                    class="font-bold hover:text-white transition">Suweka</a>
+            </p>
             <div class="flex items-center gap-5">
                 <a href="{{ route('frontend.privacy-policy.public') }}" class="hover:text-white transition">Privacy</a>
                 <a href="{{ route('frontend.terms') }}" class="hover:text-white transition">Terms</a>

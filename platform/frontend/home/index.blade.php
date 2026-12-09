@@ -31,21 +31,23 @@
         {{-- Keep the image visible immediately while the video buffers or when autoplay is unavailable. --}}
         <img src="{{ url('public/images/hrinity-mabati-hero.webp') }}" alt="Trinity Mabati roofing sheets"
             class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" decoding="async">
-        {{-- Desktop video (768px and up) --}}
-        <video class="absolute inset-0 hidden h-full w-full object-cover opacity-0 transition-opacity duration-700 md:block"
-            data-video-src="{{ url('public/videos/trinity-mabati-hero-desktop.mp4') }}"
-            poster="{{ url('public/images/hrinity-mabati-hero.webp') }}" muted loop playsinline preload="none"
-            aria-hidden="true" tabindex="-1"
-            onplaying="this.classList.remove('opacity-0');this.classList.add('opacity-100')"
-            onerror="this.classList.remove('opacity-100');this.classList.add('opacity-0')"></video>
+        {{-- Desktop video --}}
+<video class="absolute inset-0 hidden h-full w-full object-cover opacity-0 transition-opacity duration-700 md:block"
+    data-video-src="{{ asset('videos/trinity-mabati-hero-desktop.mp4') }}"
+    poster="{{ asset('images/hrinity-mabati-hero.webp') }}"
+    muted loop playsinline preload="none"
+    aria-hidden="true" tabindex="-1"
+    onplaying="this.classList.remove('opacity-0');this.classList.add('opacity-100')"
+    onerror="this.classList.remove('opacity-100');this.classList.add('opacity-0')"></video>
 
-        {{-- Mobile video (below 768px) --}}
-        <video class="absolute inset-0 block h-full w-full object-cover opacity-0 transition-opacity duration-700 md:hidden"
-            data-video-src="{{ url('public/videos/trinity-mabati-hero-mobile.mp4') }}"
-            poster="{{ url('public/images/hrinity-mabati-hero.webp') }}" muted loop playsinline preload="none"
-            aria-hidden="true" tabindex="-1"
-            onplaying="this.classList.remove('opacity-0');this.classList.add('opacity-100')"
-            onerror="this.classList.remove('opacity-100');this.classList.add('opacity-0')"></video>
+{{-- Mobile video --}}
+<video class="absolute inset-0 block h-full w-full object-cover opacity-0 transition-opacity duration-700 md:hidden"
+    data-video-src="{{ asset('videos/trinity-mabati-hero-mobile.mp4') }}"
+    poster="{{ asset('images/hrinity-mabati-hero.webp') }}"
+    muted loop playsinline preload="none"
+    aria-hidden="true" tabindex="-1"
+    onplaying="this.classList.remove('opacity-0');this.classList.add('opacity-100')"
+    onerror="this.classList.remove('opacity-100');this.classList.add('opacity-0')"></video>
         <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/15"></div>
         <div
             class="relative mx-auto flex min-h-[440px] max-w-7xl items-center px-4 py-20 sm:min-h-[470px] sm:px-6 sm:py-16 lg:min-h-[520px] lg:px-8">

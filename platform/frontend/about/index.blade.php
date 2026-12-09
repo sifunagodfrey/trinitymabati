@@ -6,24 +6,62 @@
 @section('og_description', 'Quality roofing sheets and dedicated service across Kenya.')
 
 @section('content')
+
 <section class="relative isolate overflow-hidden bg-gray-950">
-    {{-- The native poster disappears when playback starts; the video stays fully opaque. --}}
-    <video id="about-hero-video" class="absolute inset-0 h-full w-full object-cover"
-        data-desktop-src="{{ url('public/videos/trinity-mabati-hero-desktop.mp4') }}"
-        data-mobile-src="{{ url('public/videos/trinity-mabati-hero-mobile.mp4') }}"
-        muted loop playsinline preload="none" poster="{{ url('public/images/hrinity-mabati-hero.webp') }}"
-        aria-hidden="true" tabindex="-1"></video>
+
+    {{-- Background video: desktop and mobile --}}
+    <video
+        id="about-hero-video"
+        class="absolute inset-0 h-full w-full object-cover"
+        data-desktop-src="{{ asset('videos/trinity-mabati-hero-desktop.mp4') }}"
+        data-mobile-src="{{ asset('videos/trinity-mabati-hero-mobile.mp4') }}"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="{{ asset('images/hrinity-mabati-hero.webp') }}"
+        aria-hidden="true"
+        tabindex="-1">
+    </video>
+
+    {{-- Dark gradient overlay --}}
     <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/20"></div>
+
+    {{-- Hero content --}}
     <div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-        <span class="text-sm font-bold uppercase tracking-widest text-red-200">About Us</span>
-        <h1 class="mt-4 max-w-2xl text-4xl font-semibold leading-tight text-white sm:text-5xl">Getting to Know Us</h1>
-        <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">Your trusted source for quality roofing sheets and accessories across Kenya.</p>
+
+        <span class="text-sm font-bold uppercase tracking-widest text-red-200">
+            About Us
+        </span>
+
+        <h1 class="mt-4 max-w-2xl text-4xl font-semibold leading-tight text-white sm:text-5xl">
+            Getting to Know Us
+        </h1>
+
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+            Your trusted source for quality roofing sheets and accessories across Kenya.
+        </p>
+
         <div class="mt-8 flex flex-wrap gap-3">
-            <a href="{{ route('frontend.categories') }}" class="inline-flex items-center gap-2 rounded-[4px] bg-primary px-6 py-3 font-bold text-white transition hover:brightness-110">Explore Our Mabati <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="{{ route('frontend.quotation.index') }}" class="inline-flex items-center gap-2 rounded-[4px] border border-white/70 px-6 py-3 font-bold text-white transition hover:bg-white/10">Request a Quote</a>
+
+            <a
+                href="{{ route('frontend.categories') }}"
+                class="inline-flex items-center gap-2 rounded-[4px] bg-primary px-6 py-3 font-bold text-white transition hover:brightness-110">
+                Explore Our Mabati
+                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+
+            <a
+                href="{{ route('frontend.quotation.index') }}"
+                class="inline-flex items-center gap-2 rounded-[4px] border border-white/70 px-6 py-3 font-bold text-white transition hover:bg-white/10">
+                Request a Quote
+            </a>
+
         </div>
     </div>
+
 </section>
+
 
 <section class="bg-white py-14 sm:py-20">
     <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
