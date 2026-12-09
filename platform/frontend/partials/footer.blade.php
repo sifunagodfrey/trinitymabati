@@ -144,6 +144,7 @@
                 <a href="{{ route('frontend.terms') }}" class="hover:text-white transition">Terms &amp; Conditions</a>
                 <a href="{{ route('frontend.refund-policy') }}" class="hover:text-white transition">Refund Policy</a>
                 <a href="{{ route('frontend.faq') }}" class="hover:text-white transition">FAQs</a>
+                <button type="button" data-open-cookie-settings class="hover:text-white transition">Cookie Settings</button>
             </div>
         </div>
     </div>

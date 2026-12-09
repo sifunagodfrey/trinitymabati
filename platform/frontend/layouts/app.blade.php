@@ -58,6 +58,10 @@
     {{-- @include('frontend.partials.bottom-nav') --}}
     @include('frontend.partials.whatsapp-chat')
     @include('frontend.partials.cart-runtime')
+
+    {{-- Shared visitor exit prompt and first-party cookie consent controls. --}}
+    @include('frontend.partials.exit-intent-popup')
+    @include('frontend.partials.cookie-consent')
 </body>
 
 </html>
