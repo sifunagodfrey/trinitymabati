@@ -47,7 +47,7 @@ class CouponsController extends Controller
 
         $code = $request->filled('code')
             ? strtoupper(trim($request->code))
-            : 'NAW' . strtoupper(substr(uniqid(), -6));
+            : 'TMF' . strtoupper(substr(uniqid(), -6));
 
         if (Coupon::where('code', $code)->exists()) {
             return back()->withInput()

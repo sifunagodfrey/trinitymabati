@@ -21,18 +21,18 @@ use Illuminate\Support\Facades\Log;
 class CheckoutController extends Controller
 {
     // ---------------
-    // Generate incrementing order code - NAW + 8-digit sequence starting at 111000.
+    // Generate incrementing order code - TMF + 8-digit sequence starting at 111000.
     // ---------------
     private function generateOrderCode(): string
     {
         $last   = DB::table('su_orders')
-            ->where('order_code', 'like', 'NAW%')
+            ->where('order_code', 'like', 'TMF%')
             ->orderByDesc('id')
             ->value('order_code');
         $suffix = $last ? substr($last, 3) : null;
         $next   = ($suffix && ctype_digit($suffix)) ? ((int) $suffix + 1) : 111000;
 
-        return 'NAW' . str_pad($next, 8, '0', STR_PAD_LEFT);
+        return 'TMF' . str_pad($next, 8, '0', STR_PAD_LEFT);
     }
 
     // ---------------

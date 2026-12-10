@@ -122,35 +122,35 @@ class ProductsController extends Controller
     // ---------------
 
     // ---------------
-    // Generate incrementing product SKU - NAW- + 8-digit sequence starting at 111000.
-    // Ignores old name-prefix format (NAW-XXX-RANDOM) so the sequence starts clean.
+    // Generate incrementing product SKU - TMF- + 8-digit sequence starting at 111000.
+    // Ignores old name-prefix format (TMF-XXX-RANDOM) so the sequence starts clean.
     // ---------------
     private function generateSku(string $name): string
     {
         $last   = DB::table('su_products')
-            ->where('sku', 'like', 'NAW-%')
+            ->where('sku', 'like', 'TMF-%')
             ->orderByDesc('id')
             ->value('sku');
         $suffix = $last ? substr($last, 4) : null;
         $next   = ($suffix && ctype_digit($suffix)) ? ((int) $suffix + 1) : 111000;
 
-        return 'NAW-' . str_pad($next, 8, '0', STR_PAD_LEFT);
+        return 'TMF-' . str_pad($next, 8, '0', STR_PAD_LEFT);
     }
 
     // ---------------
-    // Generate incrementing variant SKU - NAWV- + 8-digit sequence starting at 111000.
+    // Generate incrementing variant SKU - TMFV- + 8-digit sequence starting at 111000.
     // Separate prefix from products so variants are distinguishable at a glance.
     // ---------------
     private function generateVariantSku(string $label): string
     {
         $last   = DB::table('su_product_variants')
-            ->where('sku', 'like', 'NAWV-%')
+            ->where('sku', 'like', 'TMFV-%')
             ->orderByDesc('id')
             ->value('sku');
         $suffix = $last ? substr($last, 5) : null;
         $next   = ($suffix && ctype_digit($suffix)) ? ((int) $suffix + 1) : 111000;
 
-        return 'NAWV-' . str_pad($next, 8, '0', STR_PAD_LEFT);
+        return 'TMFV-' . str_pad($next, 8, '0', STR_PAD_LEFT);
     }
 
     // ---------------
