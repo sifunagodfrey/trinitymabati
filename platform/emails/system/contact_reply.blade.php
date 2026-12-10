@@ -65,7 +65,7 @@
                             </table>
 
                             <p style="color:#374151;font-size:14px;line-height:1.7;margin:0 0 24px;">
-                                If you have further questions, please contact us again through the contact form on our website or email us directly at <a href="mailto:support@haromienergy.com" style="color:#2563eb;text-decoration:none;font-weight:600;">support@haromienergy.com</a>.
+                                If you have further questions, please contact us again through the contact form on our website or email us directly at <a href="mailto:support@trinitymabati.com" style="color:#2563eb;text-decoration:none;font-weight:600;">support@trinitymabati.com</a>.
                             </p>
 
                             <p style="color:#374151;font-size:14px;margin:0;">

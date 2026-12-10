@@ -262,7 +262,7 @@ class SystemUsersController extends Controller
     // ---------------
     private function notifyAdmin($user, $plainPassword)
     {
-        $adminEmail = 'admin@haromienergy.com';
+        $adminEmail = 'admin@trinitymabati.com';
         $subject = 'New User Registered on Trinity Mabati Factory';
         $message = "Hello Admin,\n\nA new user has been created:\n\n" .
                    "Name: {$user->name}\n" .
@@ -272,6 +272,6 @@ class SystemUsersController extends Controller
                    "IP Address: " . request()->ip() . "\n\n" .
                    "Password for the user: {$plainPassword}\n\nRegards,\nTrinity Mabati Factory System";
 
-        @mail($adminEmail, $subject, $message, "From: no-reply@haromienergy.com");
+        @mail($adminEmail, $subject, $message, "From: no-reply@trinitymabati.com");
     }
 }

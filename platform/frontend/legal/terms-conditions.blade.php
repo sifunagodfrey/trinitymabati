@@ -206,7 +206,7 @@
                 <strong>Trinity Mabati Factory Support Team</strong><br>
                 Fahari Gardens, Ruiru, Kenya<br>
                 Phone: +254 758 821800 / +254 790 519791<br>
-                Email: <a href="mailto:support@haromienergy.com" class="text-primary hover:underline">support@haromienergy.com</a>
+                Email: <a href="mailto:support@trinitymabati.com" class="text-primary hover:underline">support@trinitymabati.com</a>
             </address>
 
         </div>

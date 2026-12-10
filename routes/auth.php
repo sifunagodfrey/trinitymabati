@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 // Admin Login + 2FA Routes
 // Separate from the standard auth flow - admin-only, role-gated after 2FA.
 // ---------------
-$adminDomain = request()->getHost() === 'admin.haromienergy.com' ? 'admin.haromienergy.com' : '';
+$adminDomain = request()->getHost() === 'admin.trinitymabati.com' ? 'admin.trinitymabati.com' : '';
 
 if ($adminDomain) {
     Route::domain($adminDomain)->as('manage.auth.')->group(function () {

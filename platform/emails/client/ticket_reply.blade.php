@@ -96,7 +96,7 @@
                             </table>
 
                             <p style="color:#374151;font-size:14px;line-height:1.7;margin:0 0 24px;">
-                                You can reply directly from your ticket page. If you have questions, contact us at <a href="mailto:support@haromienergy.com" style="color:#2563eb;text-decoration:none;font-weight:600;">support@haromienergy.com</a>.
+                                You can reply directly from your ticket page. If you have questions, contact us at <a href="mailto:support@trinitymabati.com" style="color:#2563eb;text-decoration:none;font-weight:600;">support@trinitymabati.com</a>.
                             </p>
 
                             <p style="color:#374151;font-size:14px;margin:0;">

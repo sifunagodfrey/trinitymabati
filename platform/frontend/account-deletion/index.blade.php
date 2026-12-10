@@ -95,9 +95,9 @@
                                         Send an email to our support team requesting account deletion.
                                     </p>
 
-                                    <a href="mailto:support@haromienergy.com"
+                                    <a href="mailto:support@trinitymabati.com"
                                         class="inline-flex items-center text-primary font-medium hover:underline">
-                                        support@haromienergy.com
+                                        support@trinitymabati.com
                                     </a>
 
                                 </div>
@@ -266,8 +266,8 @@
 
                         <div class="space-y-2">
 
-                            <a href="mailto:support@haromienergy.com" class="block text-primary font-medium hover:underline">
-                                support@haromienergy.com
+                            <a href="mailto:support@trinitymabati.com" class="block text-primary font-medium hover:underline">
+                                support@trinitymabati.com
                             </a>
 
                             <a href="{{ route('frontend.contact') }}"

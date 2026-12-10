@@ -78,7 +78,7 @@
                             </table>
 
                             <p style="color:#374151;font-size:14px;line-height:1.7;margin:0 0 24px;">
-                                If you need immediate assistance, you can also reach us at <a href="mailto:support@haromienergy.com" style="color:#2563eb;text-decoration:none;font-weight:600;">support@haromienergy.com</a> or call <strong>0758 821 800</strong>.
+                                If you need immediate assistance, you can also reach us at <a href="mailto:support@trinitymabati.com" style="color:#2563eb;text-decoration:none;font-weight:600;">support@trinitymabati.com</a> or call <strong>0758 821 800</strong>.
                             </p>
 
                             <p style="color:#374151;font-size:14px;margin:0;">

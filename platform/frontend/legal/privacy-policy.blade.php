@@ -197,7 +197,7 @@
                     </p>
 
                     <p class="text-gray-700">
-                        Email: support@haromienergy.com
+                        Email: support@trinitymabati.com
                     </p>
                 </div>
 

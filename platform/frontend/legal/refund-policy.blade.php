@@ -81,7 +81,7 @@
             <ol class="list-decimal list-inside space-y-2 text-gray-600">
                 <li>
                     Contact our support team at
-                    <a href="mailto:support@haromienergy.com" class="text-primary hover:underline">support@haromienergy.com</a>
+                    <a href="mailto:support@trinitymabati.com" class="text-primary hover:underline">support@trinitymabati.com</a>
                     or call us.
                 </li>
                 <li>Provide your order number, photos of the item (if damaged or incorrect), and a short explanation.</li>
@@ -118,7 +118,7 @@
                 <li>Check with your bank or payment provider.</li>
                 <li>
                     Then contact us at
-                    <a href="mailto:support@haromienergy.com" class="text-primary hover:underline">support@haromienergy.com</a>
+                    <a href="mailto:support@trinitymabati.com" class="text-primary hover:underline">support@trinitymabati.com</a>
                     for further assistance.
                 </li>
             </ul>
@@ -129,7 +129,7 @@
                 <strong>Trinity Mabati Factory Customer Service</strong><br>
                 Fahari Gardens, Ruiru, Kenya<br>
                 Phone: +254 758 821800 / +254 790 519791<br>
-                Email: <a href="mailto:support@haromienergy.com" class="text-primary hover:underline">support@haromienergy.com</a>
+                Email: <a href="mailto:support@trinitymabati.com" class="text-primary hover:underline">support@trinitymabati.com</a>
             </address>
 
         </div>

@@ -180,7 +180,7 @@
                             </table>
 
                             <p style="color:#374151;font-size:14px;line-height:1.7;margin:0 0 24px;">
-                                For any issues with this assignment, please contact Trinity Mabati Factory support at <a href="mailto:support@haromienergy.com" style="color:#c2410c;text-decoration:none;font-weight:600;">support@haromienergy.com</a>.
+                                For any issues with this assignment, please contact Trinity Mabati Factory support at <a href="mailto:support@trinitymabati.com" style="color:#c2410c;text-decoration:none;font-weight:600;">support@trinitymabati.com</a>.
                             </p>
 
                             <p style="color:#374151;font-size:14px;margin:0;">

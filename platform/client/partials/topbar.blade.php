@@ -24,7 +24,7 @@
 
             {{-- Email --}}
             <div>
-                support@haromienergy.com
+                support@trinitymabati.com
             </div>
 
         </div>

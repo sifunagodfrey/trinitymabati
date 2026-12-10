@@ -91,7 +91,7 @@
                             </table>
 
                             <p style="color:#374151;font-size:14px;line-height:1.7;margin:0 0 24px;">
-                                Need help? Contact us at <a href="mailto:support@haromienergy.com" style="color:#2563eb;text-decoration:none;font-weight:600;">support@haromienergy.com</a>
+                                Need help? Contact us at <a href="mailto:support@trinitymabati.com" style="color:#2563eb;text-decoration:none;font-weight:600;">support@trinitymabati.com</a>
                                 quoting return reference <strong>#{{ $return->id }}</strong>.
                             </p>
 
