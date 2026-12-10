@@ -53,12 +53,12 @@ class ContactEmailService
                 return;
             }
 
-            foreach ($this->superAdmins() as $admin) {
+            foreach ($this->staffRecipients($settings, 'contact') as $admin) {
                 try {
                     $this->send(
                         $settings,
-                        $admin->email,
-                        trim($admin->first_name . ' ' . $admin->last_name),
+                        $admin['email'],
+                        $admin['name'],
                         'New Contact Message - ' . $message->name,
                         'emails.system.contact_message_admin',
                         ['message' => $message],
@@ -66,7 +66,7 @@ class ContactEmailService
                     );
                 } catch (\Throwable $e) {
                     Log::warning('ContactEmailService: staff alert failed', [
-                        'to'    => $admin->email,
+                        'to'    => $admin['email'],
                         'error' => $e->getMessage(),
                     ]);
                 }

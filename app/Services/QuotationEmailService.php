@@ -9,7 +9,6 @@ namespace App\Services;
 
 use App\Models\Manage\Quotations\Quotation;
 use App\Services\Concerns\SendsPlatformEmail;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class QuotationEmailService
@@ -113,26 +112,20 @@ class QuotationEmailService
                 return;
             }
 
-            $admins = DB::table('su_users as u')
-                ->join('su_user_roles as ur', 'ur.user_id', '=', 'u.id')
-                ->join('su_roles as r', 'r.id', '=', 'ur.role_id')
-                ->where('r.slug', 'super_admin')
-                ->whereNull('u.deleted_at')
-                ->get(['u.first_name', 'u.last_name', 'u.email'])
-                ->unique('email');
+            $admins = $this->staffRecipients($settings, 'quotation');
 
             $quotation->load(['customer', 'items']);
 
             foreach ($admins as $admin) {
-                if (! $admin->email) {
+                if (! $admin['email']) {
                     continue;
                 }
 
                 try {
                     $this->send(
                         $settings,
-                        $admin->email,
-                        trim($admin->first_name . ' ' . $admin->last_name),
+                        $admin['email'],
+                        $admin['name'],
                         'New Quotation Request - ' . $quotation->quotation_code,
                         'emails.system.quotation_request_admin',
                         [
@@ -144,7 +137,7 @@ class QuotationEmailService
                     );
                 } catch (\Throwable $e) {
                     Log::warning('QuotationEmailService: staff alert failed', [
-                        'to'    => $admin->email,
+                        'to'    => $admin['email'],
                         'error' => $e->getMessage(),
                     ]);
                 }

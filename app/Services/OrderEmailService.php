@@ -132,12 +132,12 @@ class OrderEmailService
 
             $order->loadMissing(['user', 'items']);
 
-            foreach ($this->superAdmins() as $admin) {
+            foreach ($this->staffRecipients($settings, 'order') as $admin) {
                 try {
                     $this->send(
                         $settings,
-                        $admin->email,
-                        trim($admin->first_name . ' ' . $admin->last_name),
+                        $admin['email'],
+                        $admin['name'],
                         'New Order - ' . $order->order_code,
                         'emails.system.new_order_admin',
                         array_merge(
@@ -149,7 +149,7 @@ class OrderEmailService
                     );
                 } catch (\Throwable $e) {
                     Log::warning('OrderEmailService: staff order alert failed', [
-                        'to'    => $admin->email,
+                        'to'    => $admin['email'],
                         'error' => $e->getMessage(),
                     ]);
                 }
@@ -175,6 +175,8 @@ class OrderEmailService
         }
 
         $order->loadMissing(['user', 'items']);
+        $this->sendStaffEvent($settings, $order, 'payment', 'Payment Received - Order ' . $order->order_code,
+            'Payment received for order ' . $order->order_code . '.');
 
         $user = $order->user;
         if (! $user) return;
@@ -211,6 +213,9 @@ class OrderEmailService
         }
 
         $order->loadMissing(['user', 'items']);
+        $failureReason = $reason ?: 'The payment could not be completed.';
+        $this->sendStaffEvent($settings, $order, 'payment', 'Payment Failed - Order ' . $order->order_code,
+            'Payment failed for order ' . $order->order_code . '.', $failureReason);
 
         $user = $order->user;
         if (! $user) return;
@@ -271,6 +276,21 @@ class OrderEmailService
 
         $order->loadMissing(['user', 'items']);
 
+        // Send an internal email as well as retaining the existing dashboard notification.
+        $emailCategory = isset($changes['Shipping Status']) ? 'shipping'
+            : (isset($changes['Payment Status']) ? 'payment' : 'order');
+        $changeLines = [];
+        foreach ($changes as $label => $change) {
+            $changeLines[] = $label . ': ' . $change['old'] . ' -> ' . $change['new'];
+        }
+        $this->sendStaffEvent(
+            $settings,
+            $order,
+            $emailCategory,
+            'Order Updated - ' . $order->order_code,
+            implode("\n", $changeLines)
+        );
+
         // -------------------
         // 1. Email to customer
         // -------------------
@@ -304,4 +324,44 @@ class OrderEmailService
         }
 
     }
+
+    // ---------------
+    // Send an internal order, payment or shipping alert to configured sender
+    // address and super admins without interrupting the customer workflow.
+    // ---------------
+    private function sendStaffEvent(
+        object $settings,
+        $order,
+        string $category,
+        string $subject,
+        string $summary,
+        string $reason = ''
+    ): void {
+        foreach ($this->staffRecipients($settings, $category) as $recipient) {
+            try {
+                $this->send(
+                    $settings,
+                    $recipient['email'],
+                    $recipient['name'],
+                    $subject,
+                    'emails.system.order_event_admin',
+                    [
+                        'order' => $order,
+                        'headline' => $subject,
+                        'summary' => $summary,
+                        'reason' => $reason,
+                    ],
+                    $category
+                );
+            } catch (\Throwable $e) {
+                Log::warning('OrderEmailService: staff event alert failed', [
+                    'to' => $recipient['email'],
+                    'order_id' => $order->id,
+                    'category' => $category,
+                    'error' => $e->getMessage(),
+                ]);
+            }
+        }
+    }
+
 }
