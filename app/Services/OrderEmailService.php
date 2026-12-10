@@ -35,6 +35,29 @@ class OrderEmailService
     }
 
     // ---------------
+    // Extract the optional site address and customer notes stored in the
+    // existing order notes field, retaining compatibility with older orders.
+    // ---------------
+    private function resolveOrderAddressDetails($order): array
+    {
+        $siteAddress = '';
+        $orderNotes = [];
+
+        foreach (preg_split('/\r\n|\r|\n/', (string) ($order->notes ?? '')) as $line) {
+            $line = trim($line);
+            if (preg_match('/^(?:site|street) address\s*:\s*(.*)$/i', $line, $matches)) {
+                $siteAddress = trim($matches[1]);
+            } elseif (preg_match('/^order notes\s*:\s*(.*)$/i', $line, $matches)) {
+                if (trim($matches[1]) !== '') $orderNotes[] = trim($matches[1]);
+            } elseif ($line !== '') {
+                $orderNotes[] = $line;
+            }
+        }
+
+        return ['siteAddress' => $siteAddress, 'orderNotes' => implode("\n", $orderNotes)];
+    }
+
+    // ---------------
     // New order placed: confirmation email to the client.
     // Accepts both Frontend\Order and Manage\Ecommerce\Order.
     // ---------------
@@ -60,7 +83,8 @@ class OrderEmailService
             'emails.client.new_order_placement',
             array_merge(
                 ['order' => $order],
-                $this->resolveShippingNames($order)
+                $this->resolveShippingNames($order),
+                $this->resolveOrderAddressDetails($order)
             ),
             'order'
         );
@@ -89,7 +113,7 @@ class OrderEmailService
             trim($user->first_name . ' ' . $user->last_name),
             'Order Confirmed (Pay on Delivery) - ' . $order->order_code,
             'emails.client.order_cod_confirmed',
-            array_merge(['order' => $order], $this->resolveShippingNames($order)),
+            array_merge(['order' => $order], $this->resolveShippingNames($order), $this->resolveOrderAddressDetails($order)),
             'order'
         );
     }
@@ -118,7 +142,8 @@ class OrderEmailService
                         'emails.system.new_order_admin',
                         array_merge(
                             ['order' => $order],
-                            $this->resolveShippingNames($order)
+                            $this->resolveShippingNames($order),
+                            $this->resolveOrderAddressDetails($order)
                         ),
                         'order'
                     );
@@ -162,7 +187,8 @@ class OrderEmailService
             'emails.client.order_payment_success',
             array_merge(
                 ['order' => $order],
-                $this->resolveShippingNames($order)
+                $this->resolveShippingNames($order),
+                $this->resolveOrderAddressDetails($order)
             ),
             'payment'
         );
@@ -200,7 +226,8 @@ class OrderEmailService
                     'order'  => $order,
                     'reason' => $reason ?: 'The payment( could not be completed.',
                 ],
-                $this->resolveShippingNames($order)
+                $this->resolveShippingNames($order),
+                $this->resolveOrderAddressDetails($order)
             ),
             'payment'
         );
@@ -262,7 +289,8 @@ class OrderEmailService
                     'emails.client.order_updated',
                     array_merge(
                         ['order' => $order, 'changes' => $changes, 'updatedBy' => $updatedBy],
-                        $this->resolveShippingNames($order)
+                        $this->resolveShippingNames($order),
+                        $this->resolveOrderAddressDetails($order)
                     ),
                     $emailCategory
                 );

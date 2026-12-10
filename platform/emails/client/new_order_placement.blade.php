@@ -60,6 +60,9 @@
                                                 <td style="font-size:14px;color:#6b7280;vertical-align:top;">Ship To</td>
                                                 <td style="font-size:14px;color:#111827;">{{ $locationName }}, {{ $countyName }}</td>
                                             </tr>
+                                            @if (!empty($siteAddress))
+                                                <tr><td style="font-size:14px;color:#6b7280;vertical-align:top;">Site Address</td><td style="font-size:14px;color:#111827;">{{ $siteAddress }}</td></tr>
+                                            @endif
                                             <tr>
                                                 <td style="font-size:14px;color:#6b7280;vertical-align:top;">Order Status</td>
                                                 <td style="font-size:14px;color:#d97706;font-weight:700;">Pending</td>

@@ -20,6 +20,7 @@
             </p>
             <table width="100%" cellpadding="5" cellspacing="0" style="background-color:#f8fafc;border:1px solid #e2e8f0;margin-bottom:20px;">
                 <tr><td style="font-size:14px;color:#6b7280;width:130px;">Ship To</td><td style="font-size:14px;color:#111827;">{{ $locationName }}, {{ $countyName }}</td></tr>
+                @if (!empty($siteAddress))<tr><td style="font-size:14px;color:#6b7280;">Site Address</td><td style="font-size:14px;color:#111827;">{{ $siteAddress }}</td></tr>@endif
                 <tr><td style="font-size:14px;color:#6b7280;">Payment</td><td style="font-size:14px;color:#d97706;font-weight:700;">Cash on delivery</td></tr>
                 <tr><td style="font-size:14px;color:#6b7280;">Placed</td><td style="font-size:14px;color:#111827;">{{ $order->created_at->format('d M Y, h:i A') }}</td></tr>
             </table>

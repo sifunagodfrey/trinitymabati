@@ -23,6 +23,10 @@
                                 {{ $updatedBy === 'admin' ? 'our support team' : 'the seller' }}.
                             </p>
 
+                            @if (!empty($siteAddress))
+                                <p style="color:#374151;font-size:14px;line-height:1.6;margin:0 0 12px;"><strong>Site Address:</strong> {{ $siteAddress }}</p>
+                            @endif
+
                             @if(!empty($changes))
                                 <h3 style="color:#312e81;font-size:16px;margin:0 0 12px;">Changes made:</h3>
                                 <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;margin-bottom:24px;border-collapse:collapse;">

@@ -360,7 +360,7 @@ class CheckoutController extends Controller
         $streetAddress = trim((string) ($checkout['street_address'] ?? ''));
         $orderNotes = trim((string) ($checkout['notes'] ?? ''));
 
-        if ($streetAddress !== '') $notes[] = 'Street address: ' . $streetAddress;
+        if ($streetAddress !== '') $notes[] = 'Site Address: ' . $streetAddress;
         if ($orderNotes !== '') $notes[] = $streetAddress !== '' ? 'Order notes: ' . $orderNotes : $orderNotes;
 
         return $notes ? implode("\n", $notes) : null;

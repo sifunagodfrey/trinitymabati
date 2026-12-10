@@ -292,10 +292,32 @@
                 </div>
 
                 @if ($order->notes)
-                    <div class="mt-4 rounded-[12px] bg-amber-50 border border-amber-100 px-4 py-3">
-                        <div class="text-xs font-semibold uppercase tracking-wide text-amber-700 mb-1">Order Notes</div>
-                        <p class="text-sm text-amber-900">{{ $order->notes }}</p>
-                    </div>
+                    @php
+                        $orderSiteAddress = '';
+                        $displayOrderNotes = [];
+                        foreach (preg_split('/\r\n|\r|\n/', (string) $order->notes) as $noteLine) {
+                            $noteLine = trim($noteLine);
+                            if (preg_match('/^(?:site|street) address\s*:\s*(.*)$/i', $noteLine, $matches)) {
+                                $orderSiteAddress = trim($matches[1]);
+                            } elseif (preg_match('/^order notes\s*:\s*(.*)$/i', $noteLine, $matches)) {
+                                if (trim($matches[1]) !== '') $displayOrderNotes[] = trim($matches[1]);
+                            } elseif ($noteLine !== '') {
+                                $displayOrderNotes[] = $noteLine;
+                            }
+                        }
+                    @endphp
+                    @if ($orderSiteAddress !== '')
+                        <div class="mt-4 rounded-[12px] bg-blue-50 border border-blue-100 px-4 py-3">
+                            <div class="text-xs font-semibold uppercase tracking-wide text-blue-700 mb-1">Site Address</div>
+                            <p class="text-sm text-blue-900">{{ $orderSiteAddress }}</p>
+                        </div>
+                    @endif
+                    @if (!empty($displayOrderNotes))
+                        <div class="mt-4 rounded-[12px] bg-amber-50 border border-amber-100 px-4 py-3">
+                            <div class="text-xs font-semibold uppercase tracking-wide text-amber-700 mb-1">Order Notes</div>
+                            <p class="text-sm text-amber-900">{{ implode("\n", $displayOrderNotes) }}</p>
+                        </div>
+                    @endif
                 @endif
             </div>
         </div>

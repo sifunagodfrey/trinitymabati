@@ -46,6 +46,7 @@
                                     <td style="font-size:14px;color:#6b7280;">Ship To</td>
                                     <td style="font-size:14px;color:#111827;">{{ $locationName }}, {{ $countyName }}</td>
                                 </tr>
+                                @if (!empty($siteAddress))<tr><td style="font-size:14px;color:#6b7280;">Site Address</td><td style="font-size:14px;color:#111827;">{{ $siteAddress }}</td></tr>@endif
                                 <tr>
                                     <td style="font-size:14px;color:#6b7280;">Placed</td>
                                     <td style="font-size:14px;color:#111827;">{{ $order->created_at->format('d M Y, h:i A') }}</td>

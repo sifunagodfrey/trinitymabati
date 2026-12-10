@@ -82,7 +82,7 @@
                                     {{-- Optional street-level delivery directions for the selected location. --}}
                                     <div id="street-address-wrapper" class="hidden mt-3">
                                         <label for="street_address" class="block text-sm font-medium text-gray-700 mb-1">
-                                            Street Address Details <span class="text-gray-400 text-xs font-normal">(optional)</span>
+                                            Site Address <span class="text-gray-400 text-xs font-normal">(optional)</span>
                                         </label>
                                         <input type="text" id="street_address" name="street_address" maxlength="255" value="{{ old('street_address') }}"
                                             placeholder="Building, street, estate, landmark or delivery instructions..."

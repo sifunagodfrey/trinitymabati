@@ -47,7 +47,7 @@ class ContactController extends Controller
     // ---------------
     public function index(): View
     {
-        $stored = Setting::whereIn('setting_key', array_keys(self::FIELDS))
+        $stored = Setting::whereIn('setting_key', array_merge(array_keys(self::FIELDS), ['exit_intent_enabled']))
             ->pluck('setting_value', 'setting_key')
             ->toArray();
 
@@ -73,7 +73,9 @@ class ContactController extends Controller
             }
         }
 
-        return view('manage.settings.contact.index', compact('fields'));
+        $exitIntentEnabled = ($stored['exit_intent_enabled'] ?? '1') === '1';
+
+        return view('manage.settings.contact.index', compact('fields', 'exitIntentEnabled'));
     }
 
     // ---------------
@@ -101,6 +103,7 @@ class ContactController extends Controller
             'social_tiktok'    => 'nullable|url|max:255',
             'social_youtube'   => 'nullable|url|max:255',
             'social_linkedin'  => 'nullable|url|max:255',
+            'exit_intent_enabled' => 'required|in:0,1',
         ]);
 
         foreach (array_keys(self::FIELDS) as $key) {
@@ -109,6 +112,8 @@ class ContactController extends Controller
                 ['setting_value' => trim((string) $request->input($key, ''))]
             );
         }
+
+        Setting::put('exit_intent_enabled', $request->input('exit_intent_enabled'));
 
         Cache::forget('site_settings_all');
 

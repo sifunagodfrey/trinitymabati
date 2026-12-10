@@ -92,6 +92,20 @@
         </div>
 
         {{-- ---------------
+        -- Exit Intent Popup
+        -- --------------- --}}
+        <div class="bg-background border border-border rounded-[12px] p-6 shadow-sm mb-6">
+            <h2 class="text-lg font-semibold text-black mb-1">Exit Intent Popup</h2>
+            <p class="text-sm text-muted mb-4">Control whether the storefront displays the exit-intent prompt when a desktop visitor moves to leave the page.</p>
+            <input type="hidden" name="exit_intent_enabled" value="0">
+            <label class="inline-flex items-center gap-3 text-sm font-medium text-black">
+                <input type="checkbox" name="exit_intent_enabled" value="1" @checked(old('exit_intent_enabled', $exitIntentEnabled ? '1' : '0') === '1')
+                       class="h-4 w-4 rounded border-border text-primary focus:ring-primary">
+                Enable exit intent popup
+            </label>
+        </div>
+
+        {{-- ---------------
         -- Social Media Links
         -- --------------- --}}
         <div class="bg-background border border-border rounded-[12px] p-6 shadow-sm mb-6">

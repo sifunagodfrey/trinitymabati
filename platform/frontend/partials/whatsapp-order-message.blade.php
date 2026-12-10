@@ -66,7 +66,7 @@
             const shippingLines = [];
             if (shipping.county) shippingLines.push('County: ' + shipping.county);
             if (shipping.location) shippingLines.push('Delivery location: ' + shipping.location);
-            if (shipping.street_address) shippingLines.push('Street address: ' + shipping.street_address);
+            if (shipping.street_address) shippingLines.push('Site Address: ' + shipping.street_address);
             if (shipping.delivery_estimate) shippingLines.push('Estimated delivery: ' + shipping.delivery_estimate);
 
             if (shippingLines.length) {
